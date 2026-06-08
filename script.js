@@ -6,6 +6,8 @@ let phase = 'placement'; // 'placement' or 'movement'
 let piecesPlaced = { 1: 0, 2: 0 };
 let selectedPiece = null; // {r, c}
 let gameOver = false;
+let p1Symbol = 'X';
+let p2Symbol = 'O';
 
 // DOM Elements
 const configPanel = document.getElementById('config-panel');
@@ -40,6 +42,11 @@ function startGame() {
         alert("El tamaño debe ser entre 3 y 8");
         return;
     }
+
+    // Config Symbols
+    const symbolChoice = document.getElementById('p1-symbol').value;
+    p1Symbol = symbolChoice;
+    p2Symbol = symbolChoice === 'X' ? 'O' : 'X';
 
     // Reset State
     board = Array(n).fill(null).map(() => Array(n).fill(0));
@@ -78,7 +85,7 @@ function renderBoard() {
             if (cellValue !== 0) {
                 const piece = document.createElement('div');
                 piece.classList.add('piece', `p${cellValue}`);
-                piece.innerText = cellValue === 1 ? 'X' : 'O';
+                piece.innerText = cellValue === 1 ? p1Symbol : p2Symbol;
                 
                 // Highlight if selected
                 if (selectedPiece && selectedPiece.r === r && selectedPiece.c === c) {

@@ -90,20 +90,33 @@ header {
     color: var(--text-main);
 }
 
-.input-group input {
+.input-group input, .input-group select {
     background: rgba(0,0,0,0.2);
     border: 2px solid var(--glass-border);
     border-radius: 12px;
     color: white;
     font-size: 1.5rem;
     padding: 10px 20px;
-    width: 100px;
     text-align: center;
     outline: none;
     transition: border-color 0.3s;
 }
 
-.input-group input:focus {
+.input-group input {
+    width: 100px;
+}
+
+.input-group select {
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.input-group select option {
+    background: var(--bg-color);
+    color: white;
+}
+
+.input-group input:focus, .input-group select:focus {
     border-color: var(--player1-color);
 }
 
