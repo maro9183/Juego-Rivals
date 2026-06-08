@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tateti Dinámico Rivals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-container">
+        <header>
+            <h1 class="gradient-text">Tateti Rivals</h1>
+            <p class="subtitle">Desafía a tu oponente en un tablero N x N</p>
+        </header>
+
+        <section class="config-panel" id="config-panel">
+            <div class="input-group">
+                <label for="board-size">Tamaño del Tablero (N):</label>
+                <input type="number" id="board-size" min="3" max="8" value="3">
+            </div>
+            <button id="btn-start" class="btn-primary">Comenzar Juego</button>
+        </section>
+
+        <section class="game-area hidden" id="game-area">
+            <div class="status-panel">
+                <div class="player-turn" id="player-indicator">
+                    Turno: <span id="current-player-name" class="player1-text">Jugador 1</span>
+                </div>
+                <div class="game-phase" id="game-phase-text">
+                    Fase: Colocación de Fichas
+                </div>
+            </div>
+
+            <div class="board-container">
+                <div id="board" class="board"></div>
+            </div>
+
+            <div class="info-panel">
+                <div class="player-stats">
+                    <span class="player1-text">Jugador 1:</span> <span id="p1-pieces">0</span>/<span id="total-pieces">3</span> en tablero
+                </div>
+                <div class="player-stats">
+                    <span class="player2-text">Jugador 2:</span> <span id="p2-pieces">0</span>/<span id="total-pieces-2">3</span> en tablero
+                </div>
+            </div>
+
+            <button id="btn-restart" class="btn-secondary">Reiniciar Partida</button>
+        </section>
+
+        <!-- Modal Winner -->
+        <div id="winner-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="winner-text" class="gradient-text">¡Jugador 1 Gana!</h2>
+                <button id="btn-play-again" class="btn-primary">Jugar de Nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
